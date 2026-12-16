@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub | Thư viện ôn thi Khối 11</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #081426;
+    --surface: #101f35;
+    --surface2: #142944;
+    --blue: #4da3ff;
+    --text: #f1f6ff;
+    --muted: #91a4bd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* NAVIGATION */
+nav {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,20,38,.92);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* HERO */
+.hero {
+    min-height: 440px;
+    padding: 90px 8% 100px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(36,119,220,.25), transparent 35%),
+        linear-gradient(120deg, #102746, #09172b 70%);
+}
+
+.hero::after {
+    content: "11";
+    position: absolute;
+    right: 9%;
+    top: 25px;
+    font-size: 300px;
+    font-weight: 800;
+    color: rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid rgba(77,163,255,.4);
+    border-radius: 30px;
+    color: #8bc5ff;
+    background: rgba(77,163,255,.08);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 57px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    margin-top: 22px;
+    color: #a9bad0;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 580px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 23px;
+    background: var(--blue);
+    color: #071426;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.hero-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* MAIN */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 65px 25px 90px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.count {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* CARDS */
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.subject-card {
+    background: linear-gradient(145deg, #142944, #0e1d32);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 15px;
+    padding: 27px;
+    min-height: 235px;
+    transition: .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.subject-card::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -50px;
+    top: -50px;
+    background: rgba(77,163,255,.08);
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(77,163,255,.6);
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+}
+
+.subject-card:hover::before {
+    transform: scale(1.7);
+}
+
+.subject-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(77,163,255,.12);
+    border: 1px solid rgba(77,163,255,.2);
+    border-radius: 12px;
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.subject-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 43px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #8bc5ff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn:hover {
+    color: white;
+    gap: 13px;
+}
+
+/* NOTICE */
+.notice {
+    margin-top: 35px;
+    padding: 20px 23px;
+    border-radius: 12px;
+    background: rgba(77,163,255,.07);
+    border: 1px solid rgba(77,163,255,.16);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notice-icon {
+    font-size: 25px;
+}
+
+.notice p {
+    color: #a9bad0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.notice strong {
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 35px 20px;
+    text-align: center;
+    color: #71849d;
+    font-size: 11px;
+    line-height: 2;
+}
+
+footer strong {
+    color: #dceaff;
+}
+
+/* RESPONSIVE */
+@media(max-width: 800px) {
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero::after {
+        font-size: 200px;
+        right: 0;
+    }
+}
+
+@media(max-width: 550px) {
+    nav {
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 75px 23px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .container {
+        padding: 50px 20px 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">STUDY<span>HUB.</span></div>
+    <div class="nav-links">
+        <a href="#">Trang chủ</a>
+        <a href="#subjects">Môn học</a>
+        <a href="#footer">Thông tin</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="tag">ACADEMIC RESOURCE PORTAL · 2026</div>
+
+        <h1>
+            TỔNG HỢP TÀI LIỆU<br>
+            ÔN THI CUỐI KÌ <span>I.</span>
+        </h1>
+
+        <p>
+            Hệ thống tài liệu học tập dành cho học sinh khối 11.
+            Tổng hợp kiến thức trọng tâm, nội dung ôn luyện và
+            tài nguyên học tập cho học kỳ I năm học 2026–2027.
+        </p>
+
+        <a href="#subjects" class="hero-btn">
+            KHÁM PHÁ THƯ VIỆN &nbsp; →
+        </a>
+    </div>
+</header>
+
+<main class="container" id="subjects">
+
+    <div class="section-heading">
+        <div>
+            <h2>Thư viện môn học</h2>
+            <p>Lựa chọn môn học để truy cập hệ thống tài liệu.</p>
+        </div>
+        <div class="count">06 SUBJECTS AVAILABLE</div>
+    </div>
+
+    <section class="subject-grid">
+
+        <article class="subject-card">
+            <div class="subject-icon">📕</div>
+            <h3>Ngữ Văn</h3>
+            <p>Tài liệu ôn tập, kiến thức trọng tâm và nội dung cần ghi nhớ.</p>
+            <a class="btn" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">TRUY CẬP TÀI LIỆU →</a>
+        </article>
+
+        <article class="subject-card">
+            <div class="subject-icon">⚡</div>
+            <h3>Vật Lý</h3>
+            <p>Hệ thống công thức, lý thuyết và bài tập vận dụng.</p>
+            <a class="btn" href="https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" rel="noopener noreferrer">TRUY CẬP TÀI LIỆU →</a>
+        </article>
+
+        <article class="subject-card">
+            <div class="subject-icon">🧪</div>
+            <h3>Hóa Học</h3>
+            <p>Tổng hợp kiến thức, phương trình và dạng bài thường gặp.</p>
+            <a class="btn" href="https://www.youtube.com/watch?v=9bZkp7q19f0" target="_blank" rel="noopener noreferrer">TRUY CẬP TÀI LIỆU →</a>
+        </article>
+
+        <article class="subject-card">
+            <div class="subject-icon">🌱</div>
+            <h3>Sinh Học</h3>
+            <p>Sơ đồ kiến thức và nội dung trọng tâm cần ôn luyện.</p>
+            <a class="btn" href="https://www.youtube.com/watch?v=kJQP7kiw5Fk" target="_blank" rel="noopener noreferrer">TRUY CẬP TÀI LIỆU →</a>
+        </article>
+
+        <article class="subject-card">
+            <div class="subject-icon">💻</div>
+            <h3>Tin Học</h3>
+            <p>Lý thuyết, thuật toán và kiến thức thực hành.</p>
+            <a class="btn" href="https://www.youtube.com/watch?v=OPf0YbXqDm0" target="_blank" rel="noopener noreferrer">TRUY CẬP TÀI LIỆU →</a>
+        </article>
+
+        <article class="subject-card">
+            <div class="subject-icon">🏛️</div>
+            <h3>Lịch Sử</h3>
+            <p>Tóm tắt sự kiện, nhân vật và các mốc lịch sử quan trọng.</p>
+            <a class="btn" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener noreferrer">TRUY CẬP TÀI LIỆU →</a>
+        </article>
+
+    </section>
+
+    <div class="notice">
+        <div class="notice-icon">📢</div>
+        <p>
+            <strong>THÔNG BÁO HỌC TẬP</strong><br>
+            Học sinh vui lòng kiểm tra nội dung ôn tập và chuẩn bị
+            đầy đủ kiến thức trước kỳ thi cuối học kỳ I.
+        </p>
+    </div>
+
+</main>
+
+<footer id="footer">
+    <strong>STUDYHUB. — ACADEMIC RESOURCE PORTAL</strong><br>
+    KHỐI 11 · NĂM HỌC 2026–2027<br>
+    © 2026 | ALL RIGHTS RESERVED
+</footer>
+
+</body>
+</html>
